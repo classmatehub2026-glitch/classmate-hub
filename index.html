@@ -1,35 +1,84 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>CLASSMATE HUB</title><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14283f">
+  <title>CLASSMATE HUB</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="shell">
-    <header><div class="logo">CH</div><div><h1>CLASSMATE HUB</h1><p>One place for your college essentials</p></div></header>
-    <section id="auth" class="panel">
-      <div class="tabs"><button class="tab active" data-tab="login">Student Login</button><button class="tab" data-tab="register">Request Access</button></div>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="./" aria-label="Classmate Hub home"><img src="logo.png" alt="" width="52" height="52"><span><strong>CLASSMATE HUB</strong><small>Student resource portal</small></span></a>
+  <span class="top-note">B.Tech · CSE-IL</span>
+</div></header>
+<main class="shell">
+  <section id="auth" class="auth-grid">
+    <div class="intro">
+      <img src="logo.png" alt="Classmate Hub logo" width="72" height="72">
+      <h1>Your class.<br>Your resources.</h1>
+      <p>Access notes, assignments, notices and class schedules in one secure student portal.</p>
+      <div class="intro-features"><span>✓ Student ID login</span><span>✓ Admin-approved access</span><span>✓ Study material in one place</span></div>
+    </div>
+    <div class="panel auth-panel">
+      <div class="tabs" aria-label="Account"><button class="tab active" data-tab="login" type="button">Student login</button><button class="tab" data-tab="register" type="button">Request access</button></div>
       <form id="loginForm">
-        <h2>Welcome back</h2><label>Student ID<input id="loginId" autocomplete="username" placeholder="e.g. CSEIL001" required></label>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in using your approved Student ID.</p>
+        <label>Student ID<input id="loginId" autocomplete="username" placeholder="e.g. CSEIL001" required maxlength="50"></label>
         <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
-        <button class="primary">Login</button><p class="hint">Your account must be approved by the Hub admin.</p>
+        <button class="primary" type="submit">Sign in</button>
+        <p class="hint">Forgot your password? Contact the portal admin.</p>
       </form>
       <form id="registerForm" class="hidden">
-        <h2>Request student access</h2><label>Full name<input id="regName" required></label>
-        <label>Student ID<input id="regId" required></label><label>Class / Section<input id="regClass" placeholder="e.g. BTech CSE-IL" required></label>
-        <label>Contact email (for admin reference)<input id="regEmail" type="email" required></label>
-        <button class="primary">Send approval request</button><p class="hint">You will receive login access after the admin verifies and approves your request.</p>
+        <h2>Request student access</h2>
+        <label>Full name<input id="regName" autocomplete="name" required maxlength="100"></label>
+        <label>Student ID<input id="regId" placeholder="Your college ID" required maxlength="50" pattern="[A-Za-z0-9._-]+"></label>
+        <label>Class / Section<input id="regClass" placeholder="B.Tech CSE-IL" required maxlength="100"></label>
+        <label>Contact email<input id="regEmail" type="email" autocomplete="email" required maxlength="254"></label>
+        <button class="primary" type="submit">Send approval request</button>
+        <p class="hint">Your name, ID, section and email will be visible to the admin for verification.</p>
       </form>
-      <p id="status" role="status"></p>
+      <p id="status" role="status" class="message"></p>
+    </div>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="welcome">
+      <div><span id="roleLabel" class="pill">STUDENT</span><h1 id="hello">Hello!</h1><p id="welcomeText">Find everything you need for class.</p></div>
+      <div class="actions"><button id="passwordOpen" class="secondary light" type="button">Change password</button><button id="logout" class="secondary light" type="button">Log out</button></div>
+    </div>
+    <p id="dashboardStatus" class="message" role="status"></p>
+    <section id="passwordPanel" class="panel hidden">
+      <div class="section-heading"><h2>Change password</h2><button id="passwordClose" class="secondary" type="button">Close</button></div>
+      <form id="passwordForm">
+        <label>Current password<input id="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>New password<input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+        <button class="primary" type="submit">Save password</button>
+      </form>
     </section>
-    <section id="dashboard" class="hidden">
-      <div class="welcome"><div><p class="eyebrow">STUDENT DASHBOARD</p><h2 id="hello">Hello!</h2><p>Everything your class needs, in one place.</p></div><button id="logout" class="outline">Log out</button></div>
-      <div id="resources" class="cards"></div>
-      <section id="adminPanel" class="panel hidden"><h2>Admin controls</h2><p>Only the configured admin account can publish resources. Add a resource below.</p>
-        <form id="resourceForm"><label>Resource title<input id="resourceTitle" required></label><label>Category<select id="resourceCategory"><option>Notes & PDFs</option><option>Assignments</option><option>Timetable</option><option>Notices</option><option>Coding Resources</option><option>Useful Links</option></select></label><label>Resource URL<input id="resourceUrl" type="url" placeholder="https://..." required></label><button class="primary">Publish resource</button></form>
-      </section>
+    <section id="adminPanel" class="hidden">
+      <div class="stats"><article class="stat"><span>Students</span><strong id="statTotal">—</strong></article><article class="stat"><span>Pending requests</span><strong id="statPending">—</strong></article><article class="stat"><span>Approved students</span><strong id="statApproved">—</strong></article><article class="stat"><span>Resources</span><strong id="statResources">—</strong></article></div>
+      <div class="admin-nav" aria-label="Admin controls"><button class="nav-btn active" data-view="publish">Publish resource</button><button class="nav-btn" data-view="requests">Approval requests</button><button class="nav-btn" data-view="students">Manage students</button><button id="refreshAdmin" class="secondary">Refresh</button></div>
+      <article id="viewPublish" class="panel admin-view">
+        <div class="section-heading"><h2 id="formTitle">Publish a resource</h2><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button></div>
+        <form id="resourceForm">
+          <div class="form-grid"><label>Resource title<input id="resourceTitle" required maxlength="180"></label><label>Category<select id="resourceCategory"><option>Notes & PDFs</option><option>Assignments</option><option>Timetable</option><option>Notices</option><option>Coding Resources</option><option>Useful Links</option></select></label></div>
+          <label>Resource URL<input id="resourceUrl" type="url" placeholder="https://..."></label>
+          <label>Or upload a PDF (up to 6 MB)<input id="resourceFile" type="file" accept="application/pdf,.pdf"></label>
+          <p class="hint" id="fileHint">Upload a private PDF or publish a website link.</p>
+          <button class="primary" type="submit" id="resourceSubmit">Publish resource</button>
+        </form>
+      </article>
+      <article id="viewRequests" class="panel admin-view hidden"><div class="section-heading"><h2>Approval requests</h2></div><p class="muted">Verify student identities before approving.</p><div id="requestList" class="stack"></div></article>
+      <article id="viewStudents" class="panel admin-view hidden"><div class="section-heading"><h2>Student management</h2></div><p class="muted">Block access or issue a new temporary password.</p><div id="studentList" class="stack"></div></article>
     </section>
-    <footer>CLASSMATE HUB · Student-powered learning</footer>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+    <div class="section-heading resources-heading"><div><h2>Study resources</h2><p class="muted">Find notes, schedules and more.</p></div></div>
+    <div class="filters"><input id="search" type="search" placeholder="Search study resources" aria-label="Search resources"><select id="filterCategory" aria-label="Filter category"><option value="">All categories</option><option>Notes & PDFs</option><option>Assignments</option><option>Timetable</option><option>Notices</option><option>Coding Resources</option><option>Useful Links</option></select></div>
+    <div id="resources" class="cards"></div>
+  </section>
+</main>
+<footer>CLASSMATE HUB · Student-powered learning</footer>
+<dialog id="credentialDialog"><h2>Temporary login</h2><p class="muted">Share this privately with the verified student. Ask them to change their password after signing in.</p><label>Student ID<input readonly id="issuedId"></label><label>Temporary password<input readonly id="issuedPassword"></label><div class="actions"><button id="copyCredential" class="primary">Copy credentials</button><button id="closeCredential" class="secondary">Close</button></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
 </body></html>
